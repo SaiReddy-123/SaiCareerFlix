@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SaiCareerFlix Data Analyst Resume Checker</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo">SaiCareerFlix</div>
+    <nav>
+      <span>ATS Score</span>
+      <span>Skills Check</span>
+      <span>Format Review</span>
+    </nav>
+  </header>
+
+  <section class="analyzer">
+    <h1>Data Analyst Resume Checker</h1>
+    <p class="subtitle">Upload your resume and check ATS score, Data Analyst skills, and resume format.</p>
+
+    <div class="upload-area">
+      <label>Upload Resume File</label>
+      <input type="file" id="resumeFile" accept=".txt,.pdf,.docx" onchange="uploadResumeFile()" />
+      <small id="uploadStatus">Supports TXT, PDF, and DOCX files.</small>
+    </div>
+
+    <textarea id="resumeText" placeholder="Parsed resume text will appear here automatically..."></textarea>
+
+    <div class="action-row">
+      <button onclick="copyParsedResume()">Copy Parsed Resume</button>
+      <button onclick="clearResume()">Clear Resume</button>
+      <button onclick="analyzeResume()">Check ATS Score</button>
+    </div>
+
+    <div class="results">
+      <div class="card">
+        <h3>ATS Score</h3>
+        <div class="score" id="atsScore">0%</div>
+      </div>
+
+      <div class="card">
+        <h3>Skills Found</h3>
+        <p id="matchedSkills">No analysis yet</p>
+      </div>
+
+      <div class="card">
+        <h3>Missing Skills</h3>
+        <p id="missingSkills">No analysis yet</p>
+      </div>
+
+      <div class="card">
+        <h3>Format Issues</h3>
+        <p id="formatIssues">No analysis yet</p>
+      </div>
+
+      <div class="card wide-card">
+        <h3>Resume Feedback</h3>
+        <p id="feedback">Upload resume and click Check ATS Score.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SaiCareerFlix Data Analyst Resume Checker. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
